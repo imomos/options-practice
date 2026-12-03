@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Options Practice — virtual money, real prices</title>
+  <meta name="description" content="Practice buying stock options with virtual money and delayed real-life prices. Not real trading.">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div class="banner" role="status">
+    Practice money only — not real trading. Prices may be delayed.
+  </div>
+
+  <header class="top">
+    <div>
+      <h1>Options Practice</h1>
+      <p class="tagline">Learn calls, puts, and strikes with fake money and real stock prices.</p>
+    </div>
+    <div class="money-card" id="money-card">
+      <div class="money-row">
+        <div>
+          <div class="money-label">Practice cash</div>
+          <div class="money-value" id="cash">$10,000.00</div>
+        </div>
+        <div>
+          <div class="money-label">Account value</div>
+          <div class="money-value" id="equity">$10,000.00</div>
+        </div>
+      </div>
+      <div class="money-meta">
+        <span id="session-pill" class="pill">Checking market…</span>
+        <span id="updated">Last updated —</span>
+      </div>
+      <button type="button" class="btn ghost" id="reset-btn">Reset to $10,000</button>
+    </div>
+  </header>
+
+  <div class="ticker-wrap" aria-label="Live stock ticker">
+    <div class="ticker" id="ticker">Loading prices…</div>
+  </div>
+
+  <main>
+    <section class="panel" id="pick">
+      <h2>1. Pick a stock</h2>
+      <form class="search" id="search-form">
+        <label class="sr-only" for="symbol-input">Stock or ETF symbol</label>
+        <input id="symbol-input" name="symbol" type="text" spellcheck="false" autocomplete="off" placeholder="Type a symbol, like AAPL" maxlength="8">
+        <button type="submit" class="btn primary">Look up</button>
+      </form>
+      <div class="watch" id="watch"></div>
+      <p class="error" id="search-error" hidden></p>
+      <div class="quote" id="quote" hidden></div>
+    </section>
+
+    <section class="panel" id="chain-section">
+      <h2>2. Practice an option</h2>
+      <p class="lead">A <strong>call</strong> is a contract that pays off if the stock goes <em>up</em>. A <strong>put</strong> pays off if the stock goes <em>down</em>. You only <strong>buy</strong> contracts here — you cannot sell ones you don’t already own.</p>
+      <div class="chain-controls">
+        <label>
+          Expiration
+          <span class="hint">The last day the contract works.</span>
+          <select id="expiration" disabled>
+            <option>Pick a stock first</option>
+          </select>
+        </label>
+        <div class="month-wrap" id="month-wrap" hidden>
+          <label>
+            More dates
+            <span class="hint">Other months in the delayed chain.</span>
+            <select id="month-range">
+              <option value="">This month</option>
+            </select>
+          </label>
+        </div>
+      </div>
+      <p class="note" id="chain-note" hidden></p>
+      <p class="error" id="chain-error" hidden></p>
+      <div class="sides">
+        <div class="side">
+          <h3>Calls <small>you want the stock to go up</small></h3>
+          <div class="table-wrap">
+            <table id="calls-table">
+              <thead>
+                <tr>
+                  <th>Strike <span class="th-hint">locked-in price</span></th>
+                  <th>Bid</th>
+                  <th>Ask</th>
+                  <th>Last</th>
+                  <th>Volume</th>
+                  <th>Open int.</th>
+                  <th>IV</th>
+                </tr>
+              </thead>
+              <tbody id="calls-body">
+                <tr><td colspan="7" class="empty">Pick a stock to see real option prices.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <div class="side">
+          <h3>Puts <small>you want the stock to go down</small></h3>
+          <div class="table-wrap">
+            <table id="puts-table">
+              <thead>
+                <tr>
+                  <th>Strike <span class="th-hint">locked-in price</span></th>
+                  <th>Bid</th>
+                  <th>Ask</th>
+                  <th>Last</th>
+                  <th>Volume</th>
+                  <th>Open int.</th>
+                  <th>IV</th>
+                </tr>
+              </thead>
+              <tbody id="puts-body">
+                <tr><td colspan="7" class="empty">Pick a stock to see real option prices.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel buy-panel" id="buy-panel" hidden>
+      <h2>Buy this contract</h2>
+      <div id="buy-body"></div>
+    </section>
+
+    <section class="panel" id="positions-section">
+      <h2>3. Your contracts</h2>
+      <div id="positions"></div>
+      <div id="history-wrap" hidden>
+        <h3 class="sub">Recently closed or expired</h3>
+        <div id="history"></div>
+      </div>
+    </section>
+
+    <section class="panel glossary">
+      <h2>Words to know</h2>
+      <dl>
+        <div>
+          <dt>Call</dt>
+          <dd>A bet that the stock will go <strong>up</strong>. If you buy a call, you get the right to buy the stock later at the strike price.</dd>
+        </div>
+        <div>
+          <dt>Put</dt>
+          <dd>A bet that the stock will go <strong>down</strong>. If you buy a put, you get the right to sell the stock later at the strike price.</dd>
+        </div>
+        <div>
+          <dt>Strike</dt>
+          <dd>The locked-in price in the contract. For a call, you care if the stock finishes above this number.</dd>
+        </div>
+        <div>
+          <dt>Expiration</dt>
+          <dd>The last day the contract works. After that it expires. If it still has value, this app settles it automatically at that value.</dd>
+        </div>
+        <div>
+          <dt>Premium</dt>
+          <dd>The price of the option, per share. One contract is for <strong>100 shares</strong>, so a $2.50 premium costs $250 to buy.</dd>
+        </div>
+        <div>
+          <dt>Bid and ask</dt>
+          <dd>The bid is what a seller can get right now. The ask is what a buyer would pay. This app buys at the ask and sells at the bid, just like a real market spread.</dd>
+        </div>
+      </dl>
+    </section>
+  </main>
+
+  <footer>
+    <p>Practice account starts at $10,000 of virtual cash and is saved in this browser only. No real orders are sent anywhere. Stock and option prices come from delayed public feeds (Nasdaq, with CNBC as a second check). Implied volatility is shown only when the feed includes it.</p>
+  </footer>
+
+  <script type="module" src="/app.js"></script>
+</body>
+</html>

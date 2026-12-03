@@ -1,0 +1,14 @@
+{
+  "name": "options-practice",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Simple paper-only options practice app with live delayed stock prices and virtual money.",
+  "type": "module",
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "node --test test.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
